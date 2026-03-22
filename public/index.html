@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phrae Fuel Finder</title>
+    <meta name="description" content="Real-time fuel station tracking MVP for Phrae, Thailand." />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="hero">
+        <div class="tag">Real-time fuel intelligence for Phrae</div>
+        <h1>Phrae Fuel Finder</h1>
+        <p>
+          Find nearby stations, validate inventory with community reports, and help drivers navigate fuel shortages with a fast mobile-first experience.
+        </p>
+        <div class="pill-row">
+          <div class="pill">3+ confirmations raise confidence</div>
+          <div class="pill">Owner updates carry priority weight</div>
+          <div class="pill">Prediction engine flags likely shortages</div>
+        </div>
+      </section>
+
+      <section class="grid-3" style="margin-top: 20px;">
+        <div class="card metric"><div class="icon">📍</div><div class="muted">Live stations</div><div class="value" id="metricStations">0</div></div>
+        <div class="card metric"><div class="icon">🛡️</div><div class="muted">Validation rule</div><div class="value">≥ 3</div></div>
+        <div class="card metric"><div class="icon">⚡</div><div class="muted">Bandwidth mode</div><div class="value">Lite</div></div>
+      </section>
+
+      <section class="grid-2" style="margin-top: 20px;">
+        <div class="stack">
+          <div class="card">
+            <div class="row-between">
+              <div>
+                <h2 class="section-title">Province map</h2>
+                <div class="muted">Lightweight visual map with color-coded station pins.</div>
+              </div>
+              <a class="button outline" href="/dashboard">Owner dashboard</a>
+            </div>
+            <div class="map-shell" id="mapShell">
+              <div class="map-bg"></div>
+            </div>
+            <div class="legend">
+              <div class="item"><span class="dot available"></span> Available</div>
+              <div class="item"><span class="dot low"></span> Low / predicted low</div>
+              <div class="item"><span class="dot out"></span> Out of stock</div>
+            </div>
+            <div class="footer-note">Production swap: replace this lightweight province map with Google Maps or OpenStreetMap tiles while keeping the same station API contract.</div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <h2 class="section-title">Filter & search</h2>
+            <div class="filter-row">
+              <select class="select" id="fuelFilter">
+                <option value="">All fuel types</option>
+                <option>Diesel</option>
+                <option>Gasohol 91</option>
+                <option>Gasohol 95</option>
+                <option>E20</option>
+                <option>E85</option>
+              </select>
+              <select class="select" id="sortFilter">
+                <option value="distance">Sort by distance</option>
+                <option value="availability">Sort by availability</option>
+                <option value="lastUpdated">Sort by last update</option>
+              </select>
+              <input class="input" id="searchInput" placeholder="Search by name or district" />
+            </div>
+          </div>
+          <div class="station-list" id="stationList"></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

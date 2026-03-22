@@ -1,0 +1,11 @@
+{
+  "name": "phrae-fuel-finder",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check src/lib/store.js && node --check src/data/mock-data.js && node --check public/app.js && node --check public/station.js && node --check public/dashboard.js"
+  }
+}
